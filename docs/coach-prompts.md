@@ -81,3 +81,21 @@ Edit sport.json and example.json. Include a declined option, an unclear view and
 a correction that changes one credit. Run the example check. Show what counted
 and what stayed unknown. Stop before analyzing film.
 ```
+
+## Send feedback
+
+Use this separately if you want to send feedback about the kit. It works with an older ZIP too.
+
+```text
+Send Solstice feedback about [bug or suggestion].
+Describe the real issue with made-up sample data. For a bug, include steps,
+what I expected and what actually happened. Omit names, film, game details, private notes, files,
+paths, links, logs and account details.
+POST application/json to https://feedback.solsticeapp.ca/tagging without credentials.
+Use message for the report, kind for bug or suggestion, and optionally
+version, sport and the command name alone. Use at most 4,000 characters
+for the message. Give me the receipt ID if the response is HTTP 201.
+If sending fails, show the draft. Do not retry automatically.
+```
+
+[Send it yourself](../CONTRIBUTING.md#send-feedback) or [report a security concern privately](../SECURITY.md).

@@ -52,6 +52,10 @@ Use a recording you have permission to analyze. Film analysis needs FFmpeg with 
 
 Results are model generated. [Historical comparisons](history.json) apply to the named stats and samples. Recalculating a game tests the software. It cannot establish how accurately the analyst saw that game.
 
+## Feedback
+
+Ask Astra to [send a bug or suggestion](docs/coach-prompts.md#send-feedback) to the maintainer. No account or public issue needed. Nothing is sent automatically.
+
 ## Source and licence
 
 This kit is source-available under [PolyForm Noncommercial 1.0.0 with an additional permission](LICENSE). Teams, clubs, leagues and tournament organizers can analyze games they play in or run without charging for analysis or access to the results. Paid analysis or offering a service requires a [commercial licence](https://solsticeapp.ca/tagging/).

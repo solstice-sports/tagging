@@ -40,6 +40,23 @@ The walkthrough uses generated video. Never submit its results as real stats.
 * For a calculation, save the observations that reproduce the problem. Test the plays that count, the eligible plays and the unknowns. A new formula should work without another film pass.
 * For a journal or export change, check the private and shared files separately. Confirm that restoring the private game reproduces the same stats. Keep the existing meanings of saved fields or version the change.
 
+## Send feedback
+
+You or your assistant can send a short report without signing in. Describe the real issue using made-up sample data. Include what you did, what you expected and what happened. Skip files, names, game details, logs, paths, links and credentials. Use [private contact](SECURITY.md) for security concerns.
+
+```sh
+curl -q --fail-with-body --silent --show-error --max-time 20 \
+  --write-out '\nHTTP %{response_code}\n' \
+  -H 'Content-Type: application/json' --data-binary @- \
+  https://feedback.solsticeapp.ca/tagging <<'JSON'
+{"message":"Show the last saved minute before resuming.","kind":"suggestion","command":"resume"}
+JSON
+```
+
+Only `message` is required (1–4,000 characters). Optional fields are `kind` (`bug`, `suggestion` or `feedback`), `version`, `sport` and `command` (name only). Keep each optional field to 80 characters or fewer and the whole request within 16 KiB. Use a JSON encoder for free text and pass the body on standard input.
+
+HTTP 201 returns a private inbox receipt ID. Save it for follow-up. If the response is lost, delivery is unconfirmed. Avoid automatic retries because they can create duplicates. [GET the field guide](https://feedback.solsticeapp.ca/tagging) for details. Reports have no public lookup.
+
 ## Send the change
 
 Describe the question, what changed and how to reproduce it. Include the checks you ran. Say whether you used invented plays, recalculated previous observations or watched new film. Use only invented examples in the pull request. Follow [the privacy guide](SECURITY.md) for sensitive reports.

@@ -219,3 +219,7 @@ If the IDs become available later for the **same game, ordered teams and exact f
 The coaching report shows the size of the original import file. The Solstice request reader tested in December 2026 accepted up to 8 MiB including request details. The browser repacks the JSON, so file size is only a guide. If a large import is refused, keep the complete local result and report the size. Do not discard evidence to make it fit.
 
 Give the person these steps. Do not upload, publish or send anything on their behalf unless they specifically request it.
+
+## Send feedback
+
+You can [ask your assistant to report a bug or suggestion](docs/coach-prompts.md#send-feedback) without signing in. Share only a short description using invented data. Keep your game and files private.

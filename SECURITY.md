@@ -4,6 +4,10 @@
 
 For unintended disclosure, private records or a security concern, [contact Austin Wallace](mailto:austin@solsticeapp.ca) before opening an issue. Give the kit version, the command name and a short description using invented data. Leave out game files, recordings, account details, logs and private links.
 
+## Optional feedback
+
+[Feedback](CONTRIBUTING.md#send-feedback) goes to a private Solstice inbox. Anyone can submit. The inbox stores the report fields, an ID and a timestamp. The service runs on Cloudflare. Reports have no public lookup, automatic redaction or scheduled expiry. The kit never sends reports automatically. If you ask an assistant to send one, use an invented example and leave out personal details and game data.
+
 ## Where the game goes
 
 Use recordings you have permission to analyze. Include the people who may be visible or audible when deciding what you can share.
