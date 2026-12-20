@@ -1,0 +1,30 @@
+{
+  "seconds": 10,
+  "steps": [
+    {
+      "rows": [
+        ["person","h",0,null,"A",null,{"number":"8"},["v1"],"Shirt visible."],
+        ["person","b",0,null,"B",null,{"number":"3"},["v1"],"Shirt visible."],
+        ["person","c",0,null,"B",null,{"number":"10"},["v1"],"Shirt visible."],
+        ["rally","point",1,6,"B",null,{},["v1"],"Starts on serve."],
+        ["attack","hit",5,null,"A","h",{"phase":"point","outcome":"blocked","blocker":["b","c"]},["v1"],"Stuff block ends rally."],
+        ["coverage","track_attack",0,10,null,null,{"topic":"attack","extent":"tracked"},["v1"],"Each opportunity followed."]
+      ],
+      "expect": {
+        "team.A": {"attack":1},
+        "team.B": {"blocks":1},
+        "player.b": {"blocks":1},
+        "player.c": {"blocks":1}
+      }
+    },
+    {
+      "rows": [
+        ["attack","hit",5,null,"A","h",{"phase":"point","outcome":"blocked","blocker":["b",null]},["v1"],"Stuff block ends rally."]
+      ],
+      "expect": {
+        "team.B": {"blocks":{"counted":["hit"],"value":1}},
+        "player.b": {"blocks":1}
+      }
+    }
+  ]
+}

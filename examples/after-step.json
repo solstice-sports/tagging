@@ -1,0 +1,8 @@
+{
+  "gaveGround": {
+    "label": "Stepped out under shared pressure and then gave ground",
+    "event": "read.contest_sequence",
+    "where": {"joint": "yes", "close_any": "yes"},
+    "share": {"yields_after": "yes"}
+  }
+}

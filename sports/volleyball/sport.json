@@ -1,0 +1,20 @@
+{
+  "id": "volleyball",
+  "version": 1,
+  "score_unit": "sets",
+  "events": {
+    "rally": {"label": "Rallies won", "span": true},
+    "serve": {"label": "Serves", "actor": "server", "outcomes": ["ace", "in", "error"]},
+    "reception": {"label": "Receptions", "actor": "passer", "outcomes": ["in_system", "limited", "error"]},
+    "attack": {
+      "label": "Attacks", "actor": "hitter",
+      "roles": {"setter": "same", "blocker": "other"}, "multiple": ["blocker"],
+      "outcomes": ["kill", "error", "blocked", "kept_alive"]
+    },
+    "decoy": {"label": "Middle decoys", "judgment": true, "outcomes": ["held", "released"]}
+  },
+  "counts": {
+    "aces": {"label": "Aces", "event": "serve", "where": {"outcome": "ace"}},
+    "blocks": {"label": "Stuff blocks", "event": "attack", "where": {"outcome": "blocked"}, "credit": "blocker"}
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "stepRate": {
+    "label": "Either defending beater closed",
+    "event": "read.contest_sequence",
+    "where": {"joint": "yes"},
+    "share": {"close_any": "yes"}
+  },
+  "throwRate": {
+    "label": "Either defending beater threw",
+    "event": "read.contest_sequence",
+    "where": {"joint": "yes"},
+    "share": {"release_any": "yes"}
+  }
+}

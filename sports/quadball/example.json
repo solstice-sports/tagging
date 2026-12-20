@@ -1,0 +1,28 @@
+{
+  "seconds": 10,
+  "steps": [
+    {
+      "rows": [
+        ["clock","clk",0,10,null,null,{"state":"running"},["v1"],"Continuous play."],
+        ["pass","restart",1,null,"A",null,{"outcome":"intercepted","ball":"quaffle","hoop_end":"defending","play_context":"restart","direction":"out","lost":"yes"},["v1"],"Ball comes out from behind the hoops."],
+        ["half","phase1",2,9.5,"A",null,{"pressure_code":"111111"},["v1"],"Settled play. The second opening was used."],
+        ["exchange","early",3,null,"A",null,{"phase":"phase1","pressure_code":"111110","open_at":2.5,"use_at":null,"cover_at":3.5},["v1"],"Defender stepped away and cover returned."],
+        ["exchange","late",6,null,"A",null,{"phase":"phase1","pressure_code":"111111","open_at":5.5,"use_at":6,"cover_at":6.5},["v1"],"Defender stepped away and cover returned."],
+        ["pass","open",7,null,"A",null,{"outcome":"complete","ball":"quaffle","hoop_end":"attacking","play_context":"open_play","direction":"out","lost":"no"},["v1"],"Ball comes out from behind the hoops."],
+        ["pass","hidden",8,null,"A",null,{"outcome":"dropped","ball":"quaffle","hoop_end":null,"play_context":"open_play","direction":"out","lost":null},["v1"],"Ball comes out from behind the hoops."],
+        ["coverage","track_exchange",0,10,null,null,{"topic":"exchange","extent":"tracked"},["v1"],"Each opportunity followed."]
+      ],
+      "expect": {
+        "team.A": {"attackingBehindCompletion":{"value":1,"denominator":["open"],"eligibilityUnknown":["hidden"]},"behindHoopsCompletion":0.333333,"usedWhenOpen":1,"exchange.used":{"value":0.5,"numerator":["late"],"denominator":["early","late"],"context":["phase1"]}}
+      }
+    },
+    {
+      "rows": [
+        ["exchange","late",6,null,"A",null,{"phase":"phase1","pressure_code":"111111","open_at":5.5,"use_at":6,"cover_at":5.8},["v1"],"Defender stepped away and cover returned."]
+      ],
+      "expect": {
+        "team.A": {"usedWhenOpen":1,"exchange.used":{"value":0,"unknown":["late"],"denominator":["early"]}}
+      }
+    }
+  ]
+}

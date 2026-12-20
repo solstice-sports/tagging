@@ -1,0 +1,12 @@
+{
+  "highChanceLowRisk": {
+    "label": "High chance and low turnover risk",
+    "event": "decision",
+    "where": {"chance": "high", "risk": "low"}
+  },
+  "lostComingOut": {
+    "label": "Losses coming back out from behind either end",
+    "event": "pass",
+    "where": {"ball": "quaffle", "direction": "out", "lost": "yes"}
+  }
+}

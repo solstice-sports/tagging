@@ -1,0 +1,24 @@
+{
+  "id": "hockey",
+  "version": 1,
+  "score_unit": "goals",
+  "events": {
+    "release": {
+      "label": "All releases including tiebreaks and void plays",
+      "actor": "shooter",
+      "roles": {"stopper": "other", "blocker": "other"},
+      "outcomes": ["goal", "saved", "blocked", "wide", "post"],
+      "fields": {
+        "stage": ["game", "shootout", "void"],
+        "rush": "boolean", "rebound": "boolean", "screened": "boolean",
+        "strength": ["even", "power_play", "short_handed"]
+      }
+    }
+  },
+  "counts": {
+    "attempts": {"label": "Game attempts", "event": "release", "where": {"stage": "game"}},
+    "goals": {"label": "Game goals", "event": "release", "where": {"stage": "game", "outcome": "goal"}},
+    "saves": {"label": "Game saves", "event": "release", "credit": "stopper", "where": {"stage": "game", "outcome": "saved"}},
+    "shootoutGoals": {"label": "Successful shootout attempts", "event": "release", "where": {"stage": "shootout", "outcome": "goal"}}
+  }
+}

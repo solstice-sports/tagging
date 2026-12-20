@@ -1,0 +1,38 @@
+{
+  "seconds": 10,
+  "steps": [
+    {
+      "rows": [
+        ["person","a",0,null,"A",null,{"number":"10"},["v1"],"Shirt visible."],
+        ["person","d",0,null,"B",null,{"number":"2"},["v1"],"Shirt visible."],
+        ["point_start","start",1,null,"A",null,{"outcome":null},["v1"],"A receives the pull."],
+        ["throw","t",3,null,"A","a",{"outcome":"callahan"},["v1"],"Throw intercepted for an opposing score."],
+        ["coverage","track_throw",0,10,null,null,{"topic":"throw","extent":"partial"},["v1"],"Only the defensive play is certain."]
+      ],
+      "expect": {
+        "team.A": {"turnovers":1,"assists":0,"holdRate":0},
+        "team.B": {"blocks":1,"goals":1,"breakRate":1}
+      }
+    },
+    {
+      "rows": [
+        ["block","b",3.1,null,"B","d",{"outcome":"callahan","action":"t"},["v1"],"Defender catches in attacking end zone."]
+      ],
+      "expect": {
+        "team.A": {"turnovers":{"value":1,"counted":["t"],"context":["b"]}},
+        "team.B": {"blocks":1,"goals":1},
+        "player.d": {"goals":1,"blocks":1}
+      }
+    },
+    {
+      "rows": [
+        ["block","b",3.1,null,"B","d",{"outcome":"callahan"},["v1"],"Only the defensive catch is visible."]
+      ],
+      "remove": ["t"],
+      "expect": {
+        "team.A": {"turnovers":1},
+        "team.B": {"goals":1,"blocks":1}
+      }
+    }
+  ]
+}

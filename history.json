@@ -1,0 +1,27 @@
+{
+  "scope": "Two development broadcasts, December 2026. The two original Astra first passes with tactics, measured on the common graded intervals against Quadball Reference hand tags.",
+  "limits": "These are historical matches, not a forecast for a new game or the current kit. No official review. Unmatched calls can be valid. The key omits some plays. No accuracy measurement for other stats.",
+  "experience": [
+    {"date":"2026-11","source":"published multi-provider run","status":"observed","topic":"returns","result":"35/35 player totals within two minutes and 87/87 shifts under its own grading on a 36-minute broadcast.","lesson":"For a returning player, carry appearance evidence across stoppages and check the back digits before merging."},
+    {"date":"2026-12-11","source":"prior operator rulings and reference audit","status":"reported","topic":"clock","result":"Displayed clocks started late, froze early and jumped at cuts. Tags could describe a physical exchange in dead time.","lesson":"Compare the lineup either side of a stop. Time the live restart from movement, whistle and clock together. An untimed ruling cannot validate a timestamp."},
+    {"date":"2026-12-11","source":"development excerpt with rulings","status":"measured","topic":"attempts","result":"In one selected five-minute excerpt, rulings changed five non-scoring attempts to eight. A second excerpt was unchanged.","lesson":"Follow the recovery after a denied try and check for a separate second attempt. Finding a nearby incident and identifying its kind are different tasks."},
+    {"date":"2026-12-11","source":"prior operator rulings and reference audit","status":"reported","topic":"participation","result":"Service, return to hoops and seeker entry were counted differently across records.","lesson":"Separate the offender from the server, a return from a substitution, and a waiting seeker from one who crosses onto the pitch."},
+    {"date":"2026-12-12","source":"development semifinal","status":"measured","topic":"replay","result":"Adding a separate full correction pass improved non-scoring matches from 13/19 to 15/19. Exchanges stayed at 51/104.","lesson":"Look for a drive stopped before a release and the next touch. Use a new angle or adjacent lineup before revising a boundary."},
+    {"date":"2026-12-12","source":"development final","status":"measured","topic":"scope","result":"The last goal fell beyond the graded range. A graphic credited an earlier ball carrier. Extra viewing did not improve the 89/91 matched shifts.","lesson":"Stay through the final ruling. Trace the scoring ball through the release, particularly if a second ball crosses the frame. Check whether a headband change explains an apparent substitution."},
+    {"date":"2026-12-12","source":"paired first passes","status":"measured","topic":"credit","result":"All named reference assists matched, with 16 additional claims. Control matched 12/27 reference instants. The reference is sparse.","lesson":"Separate a last pass from a created advantage. Look for a carry or a new contest. Follow individual bludgers instead of extrapolating from a single holder."},
+    {"date":"2026-12-12","source":"two first passes and corrections","status":"observed","topic":"continuity","result":"Interruptions occurred in all six full experimental readings.","lesson":"Save early, preserve both teams in one record and leave exact return cues. Continue from the last committed rows."},
+    {"date":"2026-12-17","source":"paired readings of a 12-minute passage","status":"observed","topic":"coordination","result":"Both readings saw both units press in four phases where they disagreed about an early opening.","lesson":"Trace the same defender from the initial threat through the next pass or drive. Check the choice while the gap exists, even if another defender stops the finish."},
+    {"date":"2026-12-17","source":"targeted replay of 25 fast breaks","status":"observed","topic":"support","result":"A second look changed eight runner counts. There was no independent count.","lesson":"Use a wide view starting just before the gain. Track each supporter's route and distinguish bringing a bludger from finding one along the way."}
+  ],
+  "results": {
+    "minutesPlayed": {"matched": 71, "total": 71, "method": "playerTotalWithinTwoMinutes"},
+    "goals": {"matched": 43, "total": 43, "method": "goalEventMatched", "extra": 0},
+    "scorers": {"matched": 42, "total": 42, "method": "namedScorerMatched"},
+    "assists": {"matched": 13, "total": 13, "method": "namedAssistMatched", "extra": 16},
+    "shifts": {"matched": 167, "total": 169, "method": "shiftMatched", "extra": 2},
+    "substitutions": {"matched": 117, "total": 238, "method": "boundaryMatched"},
+    "turnovers": {"matched": 22, "total": 26, "method": "turnoverMatched", "extra": 13},
+    "nonScoringAttempts": {"matched": 22, "total": 33, "method": "nonScoringAttemptMatched", "extra": 5},
+    "controlAtTaggedTimes": {"matched": 12, "total": 27, "method": "stateAtReferenceTime"}
+  }
+}

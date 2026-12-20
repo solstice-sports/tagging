@@ -1,0 +1,26 @@
+{
+  "fromCorners": {
+    "event": "shot",
+    "where": {
+      "route": "corner"
+    },
+    "label": "Shots after corners"
+  },
+  "pressuredShotsInBox": {
+    "event": "shot",
+    "where": {
+      "pressure": true,
+      "zone": "box"
+    },
+    "label": "Pressured shots in the box outside the six"
+  },
+  "savesFromTransitions": {
+    "event": "shot",
+    "where": {
+      "outcome": "saved",
+      "route": "transition"
+    },
+    "label": "Saves against transition",
+    "credit": "saver"
+  }
+}

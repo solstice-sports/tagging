@@ -1,0 +1,24 @@
+{
+  "id": "table-tennis",
+  "version": 1,
+  "score_unit": "games",
+  "brief": "Record each legal serve on the server's side. Ignore lets. On each return, judge whether the server had a third-ball attack. Link that decision to the serve with action. Distinguish a safe choice from a defender denying the option. Explain the placement and movement. Keep points and games apart on the scoreboard.",
+  "events": {
+    "serve": {
+      "label": "Serves",
+      "actor": "server",
+      "roles": {"receiver": "other"},
+      "fields": {"length": ["long", "short"]},
+      "outcomes": ["ace", "returned", "fault"]
+    },
+    "initiative": {
+      "label": "Third-ball decisions",
+      "judgment": true,
+      "outcomes": ["attacked", "declined", "denied"]
+    }
+  },
+  "counts": {
+    "longAces": {"label": "Aces on long serves", "event": "serve", "where": {"outcome": "ace", "length": "long"}},
+    "returns": {"label": "Returns made", "event": "serve", "credit": "receiver", "where": {"outcome": "returned"}}
+  }
+}

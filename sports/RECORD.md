@@ -1,0 +1,21 @@
+## Film and evidence
+
+Keep film seconds as the replay address. When the broadcast clock is legible at a scoring attempt, save the period, clock_sec and clock_direction on the event too. Keep the actual display, even if it appears wrong, and flag the discrepancy. Leave absent or hidden clocks unknown. Never interpolate through a cut or stoppage.
+
+Use watch_film. Check the team mapping on the recording. Watch the full assigned interval wide, including the last play, then revisit difficult actions as needed. Start around 1–2 fps with sound. Use a faster look for rapid actions or a crop to read a shirt. Don't count replays twice. The recording is the only source. No online results, memory of the game, or external rosters. Use the original film seconds even when the clock on the screen counts down or stops.
+
+Keep a single account for both teams. Use save_record with edits as a JSON string containing a list of these nine-column arrays.
+
+    [kind,id,start,endOrNull,sideOrNull,actorIDOrNull,fields,viewIDs,note]
+    ["person","p7",12,null,"A",null,{"number":"07"},["v1"],"Digits on back, white shoes"]
+    ["coverage","scope",10,30,null,null,{"topic":"picture","extent":"partial"},["v1"],"Cut to stands"]
+
+Use real view IDs from watch_film. Give every row a short explanation. Save small batches. Insert referenced people and plays first or in the same batch. For any correction replace a whole row under its stable ID. To reclassify, remove the old ID and add a new row. Fix all dependent links in the same save. IDs use letters, digits, underscores or hyphens. Teams are A, B or null. The side is the primary actor's team. A person has a side, a stable ID, no actor and a number as a digit string or null. Keep different players separate even under the same number. Use person IDs for actors and all named player roles. Unknown actor, outcome, or value is null. A known team play with an unreadable shirt still counts.
+
+Use a positive end time after start for each interval. All times refer to the assigned film. In fields, use short codes starting with a letter, numbers, booleans or null. Add useful detail. Use distance in metres as [low,best,high] only with scale. Optional start_bounds and end_bounds use the same pattern in film seconds. If you read a scoreboard clock include clock_sec, clock_direction (up or down) and period (e.g. Q1). Never turn a countdown into elapsed time by assumption. A scoreboard row needs score [A,B] and unit, plus final true only when confirmed. Use basis shown or announced for direct evidence. Keep a reconstructed total as a read or with basis reconstructed. Preserve ambiguous units as null. No continuous game clock is required. Use shift intervals with position for supported participation, never a guessed full lineup. Use period_start and period_end at period boundaries.
+
+For each event type use coverage intervals. Set topic to the exact kind. Use extent tracked only if you followed that kind throughout the interval including absences. Use partial, unreadable, unknown or not_tracked for limitations. Use side null for both sides. A picture gap is not proof nothing happened. Describe unseen action in a read with topic gap. Mark doubtful occurrences with tentative true. Include confidence only when you judged it, high, medium or low. Keep free prose in the private note.
+
+For strategy use read with topic, linked to the evidence via action (a row ID) and optionally counter (another row). For an interval use phase to link a play inside it. For other named relationships use links as a list of objects like {"relation":"same_incident","id":"r1"}. Don't infer intent from coincidence. Find an actionable story per side with topic, side and action, optionally counter. Say what changed a defender's options and where to look. Include a revealing counterexample when possible. Keep read and story distinct from measurements.
+
+Use read_record to look up prior facts, views, status and checks. Only save through as far as you have watched and recorded. A checkpoint needs wide picture coverage. For genuinely unavailable pictures, save a coverage interval with topic picture and extent unreadable citing the view showing the loss. Never use that to skip unseen film. In the handoff summary mention the current period, score if known, unfinished plays, identities worth verifying and any gaps.

@@ -1,0 +1,28 @@
+{
+  "seconds": 10,
+  "steps": [
+    {
+      "rows": [
+        ["person","a",0,null,"A",null,{"number":"4"},["v1"],"Shirt visible."],
+        ["person","b",0,null,"B",null,{"number":"9"},["v1"],"Shirt visible."],
+        ["serve","s1",1,null,"A","a",{"receiver":"b","length":"long","outcome":"ace"},["v1"],"Long serve passes untouched."],
+        ["serve","s2",2,null,"A","a",{"receiver":"b","length":"short","outcome":"returned"},["v1"],"Low return."],
+        ["initiative","third",3,null,"A","a",{"action":"s2","outcome":null},["v1"],"Camera moves away from the receiver."],
+        ["serve","s3",5,null,"B","b",{"receiver":"a","length":"long","outcome":null},["v1"],"Serve partly obscured."]
+      ],
+      "expect": {
+        "team.A": {"serve":2,"longAces":1,"initiative.denied":{"value":null,"unknown":["third"]}},
+        "team.B": {"longAces":{"value":null,"unknown":["s3"]},"returns":1},
+        "player.b": {"returns":1}
+      }
+    },
+    {
+      "rows": [
+        ["initiative","third",3,null,"A","a",{"action":"s2","outcome":"denied"},["v1"],"The return stayed too low to attack."]
+      ],
+      "expect": {
+        "team.A": {"initiative.denied":{"value":1,"denominator":["third"]},"serve":2}
+      }
+    }
+  ]
+}

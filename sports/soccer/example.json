@@ -1,0 +1,30 @@
+{
+  "seconds": 10,
+  "steps": [
+    {
+      "rows": [
+        ["person","a",0,null,"A",null,{"number":"7"},["v1"],"Shirt visible."],
+        ["person","b",0,null,"B",null,{"number":"1"},["v1"],"Shirt visible."],
+        ["person","d",0,null,"B",null,{"number":"4"},["v1"],"Shirt visible."],
+        ["person","x",0,null,"A",null,{"number":"9"},["v1"],"Shirt visible."],
+        ["person","y",0,null,"A",null,{"number":"19"},["v1"],"Shirt visible."],
+        ["person","z",0,null,"A",null,{"number":"24"},["v1"],"Shirt visible."],
+        ["shot","stop",2,null,"A","a",{"outcome":"saved","keeper":"b","saver":"d"},["v1"],"Defender stopped a goal-bound shot."],
+        ["award","own",3,null,"A",null,{"outcome":"own_goal","conceder":"d"},["v1"],"Opponent turned the ball in."],
+        ["void_shot","void",4,null,"A","a",{"outcome":"offside"},["v1"],"Whistle first."],
+        ["shootout","kick",9,null,"B","d",{"period":"SO","outcome":"goal"},["v1"],"Tiebreaker."],
+        ["sub","iny",6,null,"A","y",{},["v1"],"Group entry."],
+        ["sub","inz",6,null,"A","z",{},["v1"],"Group entry."],
+        ["exit","outa",6,null,"A","a",{},["v1"],"Group departure. No pairing visible."],
+        ["exit","outx",6,null,"A","x",{},["v1"],"Group departure. No pairing visible."],
+        ["coverage","track_shot",0,10,null,null,{"topic":"shot","extent":"tracked"},["v1"],"Each opportunity followed."]
+      ],
+      "expect": {
+        "team.A": {"shot":1,"goals":1,"sub":2,"exits":2,"unpairedEntries":2},
+        "team.B": {"keeperSaves":0,"outfieldSaves":1,"shootoutGoals":1},
+        "player.d": {"saves":1},
+        "player.x": {"exits":1}
+      }
+    }
+  ]
+}

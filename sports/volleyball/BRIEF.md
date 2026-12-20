@@ -1,0 +1,3 @@
+Use period S1, S2 and so on. Record a rally interval for the winning side, from serve to whistle. Log each serve, reception and attack on the player's own side and link it to the rally with phase. Put running points on scoreboard rows with unit points. Only a board showing sets won can settle the match. Judge whether the middle attacker held the opposing middle blocker on each deliberate middle decoy. Link the actual swing with action if visible. A kill alone cannot establish that the decoy worked.
+
+A stuff block is the end of an attack. Record one attack with outcome blocked and a list of opposing blocker IDs. A double block earns one team block and both individual credits. A deflection that keeps the rally going belongs under kept_alive.

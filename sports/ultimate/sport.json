@@ -1,0 +1,19 @@
+{
+  "id": "ultimate",
+  "version": 1,
+  "score_unit": "goals",
+  "events": {
+    "point_start": {"label": "Points receiving the pull", "outcomes": ["person", "zone", "hybrid"]},
+    "pull": {"label": "Pulls", "actor": "puller", "outcomes": ["in", "out", "repull"]},
+    "throw": {
+      "label": "Throws", "actor": "thrower", "outcomes": ["complete", "goal", "away", "drop", "callahan"],
+      "roles": {"receiver": "same", "target": "same", "interceptor": "other"},
+      "fields": {"dy": "number", "resolution_yd": "number"}
+    },
+    "block": {"label": "Defensive plays logged separately", "actor": "defender", "outcomes": ["block", "interception","callahan"]},
+    "loss": {"label": "Non-throw losses", "actor": "player", "outcomes": ["stall", "dropped_pull", "other"]},
+    "penalty": {"label": "Penalties", "actor": "penalized", "roles": {"opponent": "other"}},
+    "timeout": {"label": "Timeouts"},
+    "reset_window": {"label": "Late-stall reset attempts", "judgment": true, "outcomes": ["continuation", "retained", "lost"]}
+  }
+}

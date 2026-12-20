@@ -1,0 +1,5 @@
+Follow the puck and both benches. Record one release for each deliberate scoring attempt, including blocks and rebounds. A pass across the crease is a release only when aimed at goal. Give every release a stage. Use game for regulation or overtime, shootout for a tiebreak and void for a cancelled attempt. Leave an unclear stage null.
+
+A save stops a puck that would enter the net. Give the goalkeeper the stopper role on a save. Record a skater who gets in the way before then as blocker on a blocked shot. Separate post and wide. Use null if the broadcast cuts away before the outcome. A deflection alone doesn't create another release.
+
+For game attempts look for a quick attack before the defense settles, a second chance off a previous shot and a screen that actually obstructs the goalie's view. Use rush, rebound and screened. Use false only with a clear look. Link a rebound to the previous shot using parent. Show one example where a passing option opened up and a contrasting sequence where cover held.

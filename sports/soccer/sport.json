@@ -1,0 +1,27 @@
+{
+  "id": "soccer",
+  "version": 1,
+  "score_unit": "goals",
+  "events": {
+    "starter": {"label": "Starters identified", "actor": "starter", "outcomes": ["keeper", "field"]},
+    "shot": {
+      "label": "Match shots", "actor": "shooter", "outcomes": ["goal", "saved", "blocked", "frame", "off"],
+      "roles": {"assist": "same", "second_assist": "same", "keeper": "other", "saver": "other"},
+      "fields": {
+        "route": ["build", "transition", "corner", "free", "throw"],
+        "zone": ["six", "box", "out"], "pressure": "boolean", "method": ["foot", "head", "other"],
+        "save_role": ["keeper", "field"]
+      }
+    },
+    "award": {"label": "Goals without a credited shot", "outcomes": ["own_goal", "awarded"], "roles": {"conceder": "other"}},
+    "void_shot": {"label": "Disallowed attempts", "actor": "shooter", "outcomes": ["offside","whistle","other"]},
+    "corner": {"label": "Corners awarded", "actor": "taker"},
+    "foul": {"label": "Fouls committed", "actor": "offender", "roles": {"fouled": "other"}},
+    "offside": {"label": "Offsides", "actor": "attacker"},
+    "card": {"label": "Cards", "actor": "recipient", "outcomes": ["yellow", "second_yellow", "red"]},
+    "sub": {"label": "Players entering", "actor": "incoming", "roles": {"outgoing": "same"}},
+    "exit": {"label": "Unpaired departures", "actor": "outgoing"},
+    "shootout": {"label": "Shootout kicks", "actor": "kicker", "outcomes": ["goal", "saved", "off", "frame"], "roles": {"keeper": "other"}},
+    "press": {"label": "First waves of pressure", "judgment": true, "outcomes": ["forced_loss", "recycle", "beaten"]}
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "seconds": 10,
+  "steps": [
+    {
+      "rows": [
+        ["person","wing",0,null,"A",null,{"number":"7"},["v1"],"Shirt visible."],
+        ["person","goalie",0,null,"B",null,{"number":"1"},["v1"],"Shirt visible."],
+        ["release","a",1,null,"A","wing",{"stage":"game","outcome":"saved","stopper":"goalie","rush":true},["v1"],"One release. Result saved."],
+        ["release","b",2,null,"A","wing",{"stage":"game","outcome":"blocked"},["v1"],"One release. Result blocked."],
+        ["release","c",4,null,"A","wing",{"stage":"game","outcome":"goal","rush":false},["v1"],"One release. Result goal."],
+        ["release","d",6,null,"A","wing",{"stage":"game","outcome":null},["v1"],"One release. Result obscured."],
+        ["release","k",8,null,"A","wing",{"stage":"shootout","outcome":"goal"},["v1"],"One release. Result goal."],
+        ["coverage","track_release",0,10,null,null,{"topic":"release","extent":"tracked"},["v1"],"Each opportunity followed."]
+      ],
+      "expect": {
+        "team.A": {"attempts":4,"goals":{"value":1,"counted":["c"],"unknown":["d"]},"shootoutGoals":{"value":1,"counted":["k"]},"onTargetShare":{"value":0.666667,"numerator":["a","c"],"denominator":["a","b","c"],"unknown":["d"]},"screenedShare":{"value":null,"unknown":["a","b","c","d"]}},
+        "team.B": {"saves":{"value":1,"counted":["a"],"unknown":["d"],"context":["b","c","k"]}},
+        "player.goalie": {"saves":1},
+        "player.wing": {"attempts":4}
+      }
+    },
+    {
+      "rows": [
+        ["release","b",2,null,"A","wing",{"stage":"game","outcome":"saved","stopper":"goalie"},["v1"],"One release. Result saved."]
+      ],
+      "expect": {
+        "team.A": {"attempts":4,"goals":{"value":1,"counted":["c"],"unknown":["d"]},"shootoutGoals":{"value":1,"counted":["k"]},"onTargetShare":{"value":1,"numerator":["a","b","c"],"denominator":["a","b","c"],"unknown":["d"]},"screenedShare":{"value":null,"unknown":["a","b","c","d"]}},
+        "team.B": {"saves":{"value":2,"counted":["a","b"],"unknown":["d"],"context":["c","k"]}},
+        "player.goalie": {"saves":2},
+        "player.wing": {"attempts":4}
+      }
+    }
+  ]
+}

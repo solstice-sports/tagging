@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+title: Solstice Tagging
+message: If you use this in research, please cite it.
+type: software
+version: "1.0.0rc1"
+authors:
+  - family-names: Wallace
+    given-names: Austin
+url: https://solsticeapp.ca/tagging
+repository-code: https://github.com/solstice-sports/tagging
+# See LICENSE for the additional permission for teams, clubs and leagues.
+license: PolyForm-Noncommercial-1.0.0
