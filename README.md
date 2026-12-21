@@ -2,14 +2,14 @@
 
 Turn a game recording into a coaching report, clips and stats you can trace back to the play. One Astra analyst in Codex watches both teams. Save the game and ask a different question next week. Only observations missing from the record need another look at the film.
 
-**[Give a game to Codex](docs/coach-prompts.md)** · [Run the commands yourself](START-HERE.md) · [Add a sport](docs/add-a-sport.md) · [How we measured accuracy](docs/before-after.md)
+**[Give a game to Codex](docs/coach-prompts.md)** · [Tag a tournament](docs/tournaments.md) · [Commands](START-HERE.md) · [Add a sport](docs/add-a-sport.md) · [How we measured accuracy](docs/before-after.md)
 
 ## Test it for yourself
 
-Use Python 3.10 or newer on macOS or Linux. [Download the source ZIP](https://github.com/solstice-sports/tagging/releases/download/v1.0.0rc1/solstice-tagging-1.0.0rc1.zip) and open the extracted folder, or clone the same release.
+Use Python 3.10 or newer on macOS or Linux. [Download the source ZIP](https://github.com/solstice-sports/tagging/releases/download/v1.0.0rc2/solstice-tagging-1.0.0rc2.zip) and open the extracted folder, or clone the same release.
 
 ```sh
-git clone --depth 1 --branch v1.0.0rc1 https://github.com/solstice-sports/tagging.git
+git clone --depth 1 --branch v1.0.0rc2 https://github.com/solstice-sports/tagging.git
 cd tagging
 ```
 

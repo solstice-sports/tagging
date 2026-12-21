@@ -2,7 +2,7 @@ cff-version: 1.2.0
 title: Solstice Tagging
 message: If you use this in research, please cite it.
 type: software
-version: "1.0.0rc1"
+version: "1.0.0rc2"
 authors:
   - family-names: Wallace
     given-names: Austin

@@ -1,6 +1,7 @@
 """Exercise the first-run instructions without package installs, credentials or video."""
 
 import contextlib
+import csv
 import io
 import json
 import re
@@ -91,6 +92,64 @@ class FirstRun(unittest.TestCase):
                         re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-") for h in headings
                     ]
                     self.assertIn(anchor, anchors, f"{name} -> {link}")
+
+
+class TournamentSchedule(unittest.TestCase):
+    def test_winter_classic_pairs_each_game_with_one_broadcast_and_a_unique_folder(self):
+        with (ROOT / "examples/usq-winter-classic-2026.csv").open(encoding="utf-8") as f:
+            reader = csv.DictReader(f)
+            self.assertEqual(
+                reader.fieldnames,
+                [
+                    "game_id",
+                    "date",
+                    "round",
+                    "pitch",
+                    "youtube_id",
+                    "chapter_start",
+                    "chapter_end",
+                    "start",
+                    "end",
+                    "team_a_id",
+                    "team_a",
+                    "team_b_id",
+                    "team_b",
+                    "frames",
+                ],
+            )
+            rows = list(reader)
+        self.assertEqual(len(rows), 21)
+        self.assertEqual(
+            [r["round"] for r in rows], ["Opening round"] * 18 + ["Semifinal"] * 2 + ["Final"]
+        )
+        broadcasts = {"1": ("DEhOgM7cAYI", 42851), "2": ("qay_r0zA2t8", 37803)}
+        last = {"1": 0, "2": 0}
+        teams = {}
+        duration = 0
+        for index, row in enumerate(rows, 1):
+            self.assertNotIn(None, row)
+            self.assertEqual(row["game_id"], f"usq-wc26-g{index:02d}")
+            self.assertEqual(row["date"], "2026-12-05")
+            pitch = row["pitch"]
+            video, stop = broadcasts[pitch]
+            self.assertEqual(row["youtube_id"], video)
+            a, b = int(row["chapter_start"]), int(row["chapter_end"])
+            self.assertTrue(last[pitch] <= a < b <= stop)
+            last[pitch] = b
+            self.assertEqual(int(row["start"]), a - 12)
+            self.assertEqual(int(row["end"]), min(b + 12, stop))
+            duration += b - a
+            self.assertGreater(int(row["frames"]), 0)
+            self.assertNotEqual(row["team_a_id"], row["team_b_id"])
+            for key in ("team_a", "team_b"):
+                team = row[key + "_id"]
+                self.assertRegex(team, r"^usq-wc26-[a-z-]+$")
+                self.assertTrue(row[key].strip())
+                self.assertEqual(teams.setdefault(team, row[key]), row[key])
+        self.assertEqual(duration, 50727)
+        self.assertEqual(len(teams), 9)
+        self.assertEqual(len(set(teams.values())), 9)
+        self.assertEqual(last, {pitch: end for pitch, (_, end) in broadcasts.items()})
 
 
 class ReleaseInventory(unittest.TestCase):

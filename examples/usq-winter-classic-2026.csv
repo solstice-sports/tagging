@@ -1,0 +1,22 @@
+game_id,date,round,pitch,youtube_id,chapter_start,chapter_end,start,end,team_a_id,team_a,team_b_id,team_b,frames
+usq-wc26-g01,2026-12-05,Opening round,1,DEhOgM7cAYI,1014,2826,1002,2838,usq-wc26-chaos,Chaos QC,usq-wc26-mizzou,Mizzou Club Quadball,12000
+usq-wc26-g02,2026-12-05,Opening round,2,qay_r0zA2t8,444,2791,432,2803,usq-wc26-boom-train,Boom Train,usq-wc26-vermont,Vermont United,12000
+usq-wc26-g03,2026-12-05,Opening round,1,DEhOgM7cAYI,4261,7091,4249,7103,usq-wc26-dice,New Jersey Dice,usq-wc26-haze,Southwest Haze,13700
+usq-wc26-g04,2026-12-05,Opening round,2,qay_r0zA2t8,3797,5906,3785,5918,usq-wc26-reapers,Carolina Reapers,usq-wc26-canada,Canada,12000
+usq-wc26-g05,2026-12-05,Opening round,1,DEhOgM7cAYI,8033,10599,8021,10611,usq-wc26-boom-train,Boom Train,usq-wc26-chaos,Chaos QC,12500
+usq-wc26-g06,2026-12-05,Opening round,2,qay_r0zA2t8,7181,9895,7169,9907,usq-wc26-vermont,Vermont United,usq-wc26-slice,New York Slice,13200
+usq-wc26-g07,2026-12-05,Opening round,1,DEhOgM7cAYI,11762,13981,11750,13993,usq-wc26-dice,New Jersey Dice,usq-wc26-reapers,Carolina Reapers,12000
+usq-wc26-g08,2026-12-05,Opening round,2,qay_r0zA2t8,10474,12602,10462,12614,usq-wc26-haze,Southwest Haze,usq-wc26-mizzou,Mizzou Club Quadball,12000
+usq-wc26-g09,2026-12-05,Opening round,1,DEhOgM7cAYI,14912,17104,14900,17116,usq-wc26-vermont,Vermont United,usq-wc26-canada,Canada,12000
+usq-wc26-g10,2026-12-05,Opening round,2,qay_r0zA2t8,14014,15964,14002,15976,usq-wc26-boom-train,Boom Train,usq-wc26-slice,New York Slice,12000
+usq-wc26-g11,2026-12-05,Opening round,1,DEhOgM7cAYI,18034,19924,18022,19936,usq-wc26-haze,Southwest Haze,usq-wc26-chaos,Chaos QC,12000
+usq-wc26-g12,2026-12-05,Opening round,1,DEhOgM7cAYI,21410,23914,21398,23926,usq-wc26-dice,New Jersey Dice,usq-wc26-canada,Canada,12200
+usq-wc26-g13,2026-12-05,Opening round,2,qay_r0zA2t8,20425,23490,20413,23502,usq-wc26-slice,New York Slice,usq-wc26-mizzou,Mizzou Club Quadball,14900
+usq-wc26-g14,2026-12-05,Opening round,1,DEhOgM7cAYI,25305,27800,25293,27812,usq-wc26-chaos,Chaos QC,usq-wc26-reapers,Carolina Reapers,12100
+usq-wc26-g15,2026-12-05,Opening round,2,qay_r0zA2t8,23916,25897,23904,25909,usq-wc26-haze,Southwest Haze,usq-wc26-vermont,Vermont United,12000
+usq-wc26-g16,2026-12-05,Opening round,1,DEhOgM7cAYI,28582,30908,28570,30920,usq-wc26-boom-train,Boom Train,usq-wc26-dice,New Jersey Dice,12000
+usq-wc26-g17,2026-12-05,Opening round,2,qay_r0zA2t8,26754,29282,26742,29294,usq-wc26-canada,Canada,usq-wc26-mizzou,Mizzou Club Quadball,12300
+usq-wc26-g18,2026-12-05,Opening round,1,DEhOgM7cAYI,31762,34593,31750,34605,usq-wc26-reapers,Carolina Reapers,usq-wc26-slice,New York Slice,13800
+usq-wc26-g19,2026-12-05,Semifinal,1,DEhOgM7cAYI,36046,37979,36034,37991,usq-wc26-haze,Southwest Haze,usq-wc26-reapers,Carolina Reapers,12000
+usq-wc26-g20,2026-12-05,Semifinal,2,qay_r0zA2t8,34082,37803,34070,37803,usq-wc26-boom-train,Boom Train,usq-wc26-dice,New Jersey Dice,18000
+usq-wc26-g21,2026-12-05,Final,1,DEhOgM7cAYI,40265,42851,40253,42851,usq-wc26-haze,Southwest Haze,usq-wc26-dice,New Jersey Dice,12500
