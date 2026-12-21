@@ -88,8 +88,14 @@ def measurements(game, subject, report=None):
     return answer
 
 
-def first_look(at, markers, left, right, offset=None):
+def first_look(start, end, fields, left, right, offset=None):
     """Use film seconds for local playback. Apply the source offset only to YouTube."""
+    # A point can reference a lead-up or follow-through. Spans own only their own cues.
+    lo, hi = (left, right) if end is None else (max(left, start), min(right, end))
+    markers = {
+        k: t for k, t in fields.items() if k.endswith("_at") and numeric(t) and lo <= t <= hi
+    }
+    at = start if end is None else min((t for t in markers.values() if t < end), default=start)
     times = [at, *markers.values()]
     early, late = min(times), max(times)
     if late - early > 140:
@@ -106,20 +112,12 @@ def first_look(at, markers, left, right, offset=None):
 
 def replay(game, row):
     """Locate the decision, keeping the full event and any parent phase recoverable."""
-    cue = game.sport.cue_time(row)
     left, right = game.segment(row.at, closing=row.kind == "period_end")
-    markers = {k: t for k, t in game.sport.cues(row).items() if left <= t <= right}
-    if row.kind == "read":
-        markers = {
-            k: t
-            for k, t in row.fields.items()
-            if k.endswith("_at") and numeric(t) and left <= t <= right
-        }
     offset = game.config["offset"] if game.config.get("youtube") else None
     return {
         "start": row.at,
         "end": row.end,
-        **first_look(cue, markers, left, right, offset),
+        **first_look(row.at, row.end, row.fields, left, right, offset),
         **{
             k: row.fields[k]
             for k in ("phase", "action", "parent", "counter", "links")

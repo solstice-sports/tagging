@@ -220,9 +220,6 @@ class EventSport:
     def cue_time(self, row):
         return row.at
 
-    def cues(self, row):
-        return {}
-
     def team_details(self, result, game, stats, teams, show):
         labels = dict(self.highlights)
         shares = []

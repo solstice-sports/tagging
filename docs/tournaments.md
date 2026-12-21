@@ -35,7 +35,7 @@ For a **cut** of the first game only, use the cut's path instead. For example, y
 
 ### Coaching questions for this example
 
-> Track both teams' scoring, changes of possession, lineups, decisions and outcomes. Include failed attempts and declined fast breaks. For each settled attack, how did the defensive beaters line up? When beaters and chasers threatened the same target together, did the defensive beaters step forward, hold, drop or split? Record the first visible response and its time. Track cuts, movement into space and support. Find an example and counterexample for each suggested adjustment. Preserve uncertainty and distinguish the final score on film from the sum of the observed plays.
+> Keep both teams in schedule order even if the graphic switches sides. Track scoring, possession, lineups, decisions, failures and declined breaks. On each settled attack, record the defensive beater setup and phase_end. When both units threaten the same target together, record beater_reply and reply_at on the same half. Describe each visible movement. Include cuts, movement into space and support. Find an example and counterexample for each adjustment. Preserve uncertainty. Keep the score on film separate from the sum of visible plays.
 
 ### Resume and deliver
 

@@ -300,6 +300,47 @@ class Evidence(unittest.TestCase):
         self.assertEqual([3, 5], replay(g, first)["watch"])
         self.assertNotIn("cues", replay(g, first))
 
+    def test_replays_use_new_timed_fields_without_a_change_to_sport_code(self):
+        g = self.game("soccer")
+        row = event("shot", "s", at=3, outcome="goal", draw_at=1.7, invalid_at=9)
+        result = replay(g, g.parse_row(row, 5))
+        self.assertEqual({"draw_at": 1.7}, result["cues"])
+        self.assertEqual(3, result["at"])
+
+    def test_defending_beater_reply_follows_the_attack_in_replays(self):
+        g = self.game()
+        pressure = {"pressure_code": "11110-", "b_at": 1.5, "q_at": 3.5}
+
+        def half(at):
+            return event(
+                "half",
+                "h",
+                at=1,
+                end=4,
+                **pressure,
+                beater_reply="split",
+                reply_at=at,
+                phase_end="reset",
+            )
+
+        g.save([self.clock(), half(1.8)], through=5)
+        play = explain(g, "team.A", "sharedPressure", replays=True)["evidence"][0]
+        self.assertEqual(1.5, play["at"])
+        self.assertEqual({"b_at": 1.5, "q_at": 3.5, "reply_at": 1.8}, play["cues"])
+        self.assertNotIn("fields", play)
+        self.assertNotIn("note", play)
+        early = replay(g, g.parse_row(half(1.4), 5))
+        self.assertEqual(1.4, early["at"])
+        self.assertEqual(1.5, early["cues"]["b_at"])
+        for t in (None, False, 0.9, 4.1):
+            row = g.parse_row(half(t), 5)
+            self.assertNotIn("reply_at", replay(g, row)["cues"])
+        for t, cue in ((2.2, 2.2), (4, 1), (None, 1)):
+            row = event("half", "only", at=1, end=4, pressure_code="1111??", reply_at=t)
+            parsed = g.parse_row(row, 5)
+            self.assertEqual(cue, replay(g, parsed)["at"])
+            self.assertEqual(cue, g.sport.cue_time(parsed))
+
     def test_followup_keeps_positive_comparison_and_unresolved_windows_separate(self):
         g = self.game()
         g.save(

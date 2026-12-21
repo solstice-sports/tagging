@@ -129,15 +129,6 @@ def shared(doc, subject, name, replays):
         if span is None:
             span = next(((a, b) for a, b in segments if start == b), None)
         require(span and (end is None or end <= span[1]), "Fact lies outside the assigned film.")
-        markers = {
-            k: v
-            for k, v in values.items()
-            if k.endswith("_at") and numeric(v) and span[0] <= v <= span[1]
-        }
-        # A span can start well before the first recorded cue. Keep the full span too.
-        at = min(
-            (v for v in markers.values() if end is not None and start <= v < end), default=start
-        )
         row = {
             "id": fid,
             "kind": f["kind"],
@@ -145,7 +136,7 @@ def shared(doc, subject, name, replays):
             "side": sides.get(f["teamId"]),
             "start": start,
             "end": end,
-            **first_look(at, markers, *span, offset),
+            **first_look(start, end, values, *span, offset),
             "links": [nearby(*edge) for edge in neighbors[fid]],
         }
         if not replays:

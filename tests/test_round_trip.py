@@ -153,6 +153,7 @@ class Walk(unittest.TestCase):
         hit = next(c for c in cell["contributions"] if c["role"] == "numerator")
         (phase,) = hit["evidence"]["factIds"]
         cues = {v["key"]: v["value"] for v in facts[phase]["attributes"]}
+        self.assertEqual(("step", "goal"), (cues["beater_reply"], cues["phase_end"]))
         guard = facts["guard1"]
         self.assertEqual([{"relation": "phase", "factId": phase}], guard["links"])
         self.assertEqual(max(cues["b_at"], cues["q_at"]), guard["time"]["filmSec"])
@@ -170,7 +171,7 @@ class Walk(unittest.TestCase):
             shared = json.loads(exercise("explain", path, "team.A", "sharedPressure", "--replays"))
             (play,) = [r for r in shared["evidence"] if "numerator" in r["roles"]]
             self.assertEqual(phase, play["id"])
-            self.assertEqual({"b_at": 2.8, "q_at": 3.2}, play["cues"])
+            self.assertEqual({"b_at": 2.8, "reply_at": 2.9, "q_at": 3.2}, play["cues"])
             self.assertEqual([0.5, 4.5], play["watch"])
             self.assertEqual([15.5, 19.5], play["youtubeWatch"])
             self.assertNotIn("fields", play)
@@ -189,6 +190,15 @@ class Walk(unittest.TestCase):
             self.assertEqual("to", response["links"][0]["direction"])
             self.assertNotIn("PRIVATE", json.dumps(new))
             self.assertEqual(upload, json.loads(path.read_text()))
+
+            # A source may include an earlier timestamp from another attack.
+            facts[phase]["attributes"].append({"key": "cover_at", "value": 1.8})
+            path.write_text(json.dumps(upload))
+            detail = json.loads(exercise("explain", path, "team.A", "sharedPressure"))
+            (row,) = [r for r in detail["evidence"] if r["id"] == phase]
+            self.assertEqual(1.8, row["fields"]["cover_at"])
+            self.assertEqual(play["cues"], row["cues"])
+            self.assertEqual(play["watch"], row["watch"])
 
     def test_shared_file_distinguishes_unknowns_and_tracked_zeros(self):
         job = walkthrough(self.folder)

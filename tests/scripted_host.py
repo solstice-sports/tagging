@@ -124,7 +124,7 @@ def session(data):
         plays, _ = tool("read_record", kind="stats", subject="team.A", metric="sharedPressure")
         (play,) = plays["rows"]
         assert play["roles"] == ["numerator", "denominator"] and "note" not in play
-        assert play["cues"] == {"b_at": 2.8, "q_at": 3.2}
+        assert play["cues"] == {"b_at": 2.8, "reply_at": 2.9, "q_at": 3.2}
         phase, _ = tool("read_record", kind="half", id=play["id"])
         assert phase["source"]["attempt"] == 3
         a, b = play["watch"]
@@ -271,6 +271,9 @@ def session(data):
                 "pressure_code": "111111",
                 "b_at": 2.8,
                 "q_at": 3.2,
+                "beater_reply": "step",
+                "reply_at": 2.9,
+                "phase_end": "goal",
                 "b_risk": "yes",
                 "b_loss": "no",
                 "c_risk": "no",

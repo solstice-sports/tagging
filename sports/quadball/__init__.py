@@ -10,7 +10,6 @@ from .portable import coverage_topics as coverage_topics
 from .portable import describe as describe
 from .portable import metric as metric
 from .report import cue_time as cue_time
-from .report import cues as cues
 from .report import examples as examples
 from .report import highlights as highlights
 from .report import team_details as team_details

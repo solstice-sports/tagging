@@ -1,10 +1,10 @@
 # Quadball film desk
 
-Follow both sides with the original pictures and sound if present. Decide how to watch. Work toward the most useful explanation of this game for each coach, including a telling counterexample. Give the ordinary game account and the tactics equal access to the same looks. Save small batches as you go. Do not outsource the analysis.
+Follow both sides yourself with picture and available sound. Read the game and tactics together. Save small batches. Give each coach an explanation and a counterexample.
 
 ## How to watch
 
-Start wide with sound for the sequence and the situation before the choice. Cover the whole assigned interval including stoppages. Try 1–2 fps, about 480 px wide, then go closer, slower or audio-only where it matters. Check the view budget after each batch. Preserve room to reach the end. A later angle can settle an earlier call. Save a reason on extra looks and say in the note what changed or remained open. Watch the consequence back in the wide angle. No routine second sweep.
+Start wide with sound before each choice. Cover the entire assignment including stoppages. Try 1–2 fps around 480 px wide. Zoom, slow down, listen or check a later angle when useful. Explain each extra look and what changed or remains unclear. Return wide for the outcome. Check the budget each batch. Leave room for the ending. No routine second sweep.
 
 Use absolute elapsed seconds from the start of the source file, including when the assignment begins later. Times are [start,end). Respect the supplied range. A chapter boundary is just a checkpoint. Extend an ongoing shift or attack by replacing its row with the same ID on the next chapter. Split at actual breaks and changes of role. Keep clues, open calls and the next thing to follow in summary. Inspect saved work at and just after through when resuming.
 
@@ -29,7 +29,7 @@ Use save_record with edits as a JSON string containing a list of nine-column arr
 ["clock","c1",10,30,null,null,{"state":"running"},["v1"],"Clock advances through restart"]
 ["shift","s1",10,28,"A","p7",{"position":"chaser","end_bounds":[27,28,29]},["v1","v2"],"Crosses near bench"]
 ["pass","a1",20,null,"A","p7",{"ball":"quaffle","target":null,"outcome":"complete","distance":[4,6,8],"direction":"front","lost":"no"},["v1"],"Wing takes it at the line"]
-["half","h1",14,26,"A",null,{"pressure_code":"11110-","q_at":19.6,"b_at":20.2},["v1"],"Wing cut and beater both threaten the side hoop. Its marker stays between the receiver and the hoop."]
+["half","h1",14,26,"A",null,{"pressure_code":"11110-","q_at":19.6,"b_at":20.2,"beater_reply":"hold","reply_at":20.4,"phase_end":"reset"},["v1"],"Wing and beater threaten the side hoop. Both defending beaters hold position. Attack resets."]
 ```
 
 Use globally unique short IDs with letters, digits, underscore or hyphen. Insert referenced people and actions first or in the same batch. Replace a whole row to correct it. Supply remove for retractions and repair dependent links in that edit. Read rows by kind, ID or time. Before finishing use read_record checks, resolve what film supports and summarize the rest. Save through only as far as you have accounted for, with a continuous clock and wide coverage. Last save must include through equal to the chapter end when complete. If you run out of time, preserve what you have.
@@ -54,11 +54,15 @@ On half save one pressure_code string in BQTSRU order. Use 1 for yes, 0 for visi
 
 For example, 111110 means they pressured together, removed cover and passed up the opening. 1111?? means shared pressure with the effect obscured. 11100- means simultaneous pressure on separate targets. Name the matchup and what changed in the note. Give b_at and q_at at commitment and open_at, use_at and cover_at when visible in recording seconds. Use pressure_code alone in place of the older b_pressure, c_pressure and coord fields.
 
-For detailed coordination work you may also record each distinct exchange, including failures. Use an exchange row with the same attacking side, phase pointing to the half, one pressure_code and the cue times above. Here all six calls refer to that exchange alone. Timestamp the decisive commitment or the clearest instant of an unused opening. A new target or reset starts a new exchange. One half can contain several exchanges. Keep the one phase-level call above and mark exchange coverage separately. A use after cover returns is late.
+On each half give phase_end goal/lost/reset/retained/stoppage/null. Count a goal only within that attack. Link scoring actions and turnovers via phase.
+
+For a shared threat (1111…), record the defending beaters' first visible response on that half. Give reply_at in recording seconds and beater_reply step (close forward), hold (guard the same space), drop (retreat to cover) or split (different jobs visible together). Describe each beater's movement. Use null where obscured. Separate movement from intent and result.
+
+For more detail save each exchange including failures. Give attacking side, phase linking the half, pressure_code and cue times for this exchange alone. Timestamp commitment or the clearest unused opening. A new target or reset starts another exchange. Use after cover returns is late. Keep the phase call and mark exchange coverage separately.
 
 At first setup, commitment and real resets, save shape with stage setup/commit/reset. Count near as 0, 1 or 2 defending beaters within about 3 m of the center hoop. The keeper line is roughly 6 m away where applicable. Record each beater's depth, side, load and whether they step out or collapse. Use defense split/stack/diagonal/level/other for front-back, both in front in line, diagonal in front, level or other. Use null if unseen. These are the two defensive beaters. For the four attacking quaffle players including keeper record in_front and behind_hoops counts and offense square/kite/other/moving/short. Distinguish stable 2+2 from 3+1. Before the first credible throw threat, record each attacking beater's job in job1 and job2 and protect as count protecting the carrier. Consider escorting a wing, going behind, engaging another beater, targeting a side defender for a center return, reloading and guarding transition.
 
-Time the setup before the first engagement. Use the hoop plane and pitch markings for depth. Keep a visible headcount even when the formation is debatable. A lateral slide can look like a change of depth from the sideline. Record the actual movement separately from the initial shape. Explain the strongest visible clue and which player or lane is hidden.
+Record setup before engagement and movement separately. Judge depth against hoops and field markings. A lateral slide can mislead. Keep visible counts when shape is unclear. Note the strongest clue and who or what is hidden.
 
 On every reception mark close for an active quaffle defender within a few metres, loaded_threat for a defending loaded beater with an active throwing angle, usable for usable space, took_space and response. Use yes/no/null for the first four. For response record the first action after control. Use release for an immediate pass or shot, retreating for moving back, moving for continuing a run, advancing for starting forward, standing for staying put and null when unclear. Judge took_space separately. A receiver running across the field can leave space ahead unused.
 

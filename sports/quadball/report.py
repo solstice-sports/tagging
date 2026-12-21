@@ -55,22 +55,19 @@ highlights = (
 )
 
 
-def cues(row):
-    if row.kind not in ("half", "exchange"):
-        return {}
-    return {
-        key: t
-        for key in ("b_at", "q_at", "open_at", "use_at", "cover_at")
-        if numeric(t := row.fields.get(key)) and (row.kind == "exchange" or row.at <= t <= row.end)
-    }
-
-
 def cue_time(row):
-    """A joint threat can come late in a long setup. Keep the decision in view."""
+    """Keep the decision in a short highlight clip, even after a long setup."""
     if row.kind == "half" and "pressure_code" in row.fields:
-        times = [t for k, t in cues(row).items() if k != "cover_at" and t < row.end]
+        times = [
+            t
+            for k in ("b_at", "q_at", "open_at", "use_at")
+            if numeric(t := row.fields.get(k)) and row.at <= t < row.end
+        ]
         if times:
             return min(t for t in times if t >= max(times) - 12)
+        reply = row.fields.get("reply_at")
+        if numeric(reply) and row.at <= reply < row.end:
+            return reply
     return row.at
 
 

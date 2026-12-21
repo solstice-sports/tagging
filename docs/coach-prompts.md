@@ -19,11 +19,11 @@ Analyze [sport] from [local file or link]. Cover [whole recording or start and e
 The teams, in order, are [name and kit] and [name and kit].
 Use [competition rules if known]. My coaching question is [question].
 
-Use the provided Solstice Tagging 1.0.0rc3 folder or extract the supplied ZIP.
+Use the provided Solstice Tagging 1.0.0rc4 folder or extract the supplied ZIP.
 Otherwise run
-git clone --depth 1 --branch v1.0.0rc3 https://github.com/solstice-sports/tagging.git
+git clone --depth 1 --branch v1.0.0rc4 https://github.com/solstice-sports/tagging.git
 If Git is unavailable, download and extract
-https://github.com/solstice-sports/tagging/releases/download/v1.0.0rc3/solstice-tagging-1.0.0rc3.zip
+https://github.com/solstice-sports/tagging/releases/download/v1.0.0rc4/solstice-tagging-1.0.0rc4.zip
 
 Check python3 -m tagging --version. Read START-HERE.md and check the sport's example.
 Prepare with the matching --sport. Include the final ruling and score update.
@@ -58,6 +58,14 @@ Keep the file unchanged. Do not start film analysis or upload anything.
 For example, [trace the defending beaters](../examples/defending-pressure.md) when both parts of the attack apply pressure. You can [change the calculation](../examples/after-step.json) without changing the observations.
 
 If you only have `tagged-run.json`, ask for [shared evidence](../START-HERE.md#if-you-only-have-a-shared-tagged-game-v1-file). The file has plays and times. Only the private game has the earlier calls and scouting notes.
+
+To find the defending beaters' replies in a quadball game, start with the attacking team. Use either file.
+
+```sh
+python3 -m tagging explain tagged-run.json team.A sharedPressure --replays
+```
+
+Each `numerator` marks one shared threat against team B. Look at `b_at` and `q_at` for the two commitments and `reply_at` for the first visible response, when recorded. These cues are in local film seconds. Use `youtubeWatch` for the broadcast. A defender can move before the second threat develops. Watch before dropping `--replays` to see the earlier `beater_reply` and `phase_end` judgments. Swap A and B for the other defence.
 
 ## Check a decision on film
 
