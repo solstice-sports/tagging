@@ -634,6 +634,56 @@ class FieldCases(unittest.TestCase):
             self.assertFalse(data[metric]["exhaustive"])
         self.assertEqual(["push"], data["break.runners.2"]["denominator"])
 
+    def test_quaffle_catches_follow_the_link_and_preserve_bludger_evidence(self):
+        def catch(key, at, **fields):
+            return row(
+                "reception",
+                key,
+                at,
+                actor="p",
+                close="no",
+                loaded_threat="no",
+                usable="yes",
+                took_space="yes",
+                response="advancing",
+                **fields,
+            )
+
+        data = self.finish(
+            track("reception"),
+            row("person", "p", 0, number="09"),
+            row("pass", "b", 0.4, ball="bludger", outcome="complete"),
+            row("pass", "q", 0.4, ball="quaffle", outcome="complete"),
+            row("handoff", "hb", 0.6, ball="bludger", outcome="complete"),
+            catch("linked", 0.8, action="b"),
+            catch("fromQ", 0.8, action="q"),
+            catch("handoffB", 0.9, action="hb"),
+            catch("explicit", 1, ball="bludger"),
+            catch("conflict", 1.1, action="b", ball="quaffle"),
+            catch("unseen", 1.2, ball=None),
+            catch("legacy", 1.3),
+            row("reception", "unassigned", 2, side=None, ball="bludger"),
+        )
+        for scope in ("team.A", "player.p"):
+            for key in (
+                "openAtCatch",
+                "advanceInSpace",
+                "advanceUsableSpace",
+                "openResponse.advancing",
+                "openResponse.standing",
+            ):
+                detail = data[scope][key]
+                self.assertEqual(["fromQ", "legacy"], detail["denominator"])
+                self.assertEqual(["conflict", "unseen"], detail["eligibilityUnknown"])
+                self.assertEqual(detail["eligibilityUnknown"], detail["unknown"])
+                self.assertEqual(
+                    [] if key.endswith("standing") else ["fromQ", "legacy"], detail["numerator"]
+                )
+        facts = {f["id"]: f for f in tagged.build(self.g, data)["facts"]}
+        self.assertEqual("scouted_reception", facts["linked"]["kind"])
+        self.assertIn({"relation": "action", "factId": "b"}, facts["linked"]["links"])
+        self.assertEqual(1, data["team.A"]["bludgerPassCompletion"]["value"])
+
     def test_reception_words_do_not_split_the_same_response_or_impute_space(self):
         def catch(key, at, response, close="no", took=None):
             return row(

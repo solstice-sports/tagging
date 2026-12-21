@@ -200,6 +200,17 @@ def pressure_conflict(row):
     )
 
 
+def quaffle_catch(row, rows):
+    action = rows.get(row.fields.get("action"))
+    balls = {r.fields["ball"] for r in (row, action) if r and "ball" in r.fields}
+    if not balls:
+        return True  # Older unqualified reception rows describe quaffle play.
+    balls.discard(None)
+    if len(balls) == 1:
+        return {"quaffle": True, "bludger": False}.get(balls.pop())
+    return None
+
+
 def for_measurement(row):
     """Expand compact observations for coaches without rewriting the journal."""
     if row.kind in ("half", "exchange") and "pressure_code" in row.fields:

@@ -1,12 +1,12 @@
 # Quadball film desk
 
-Follow both sides yourself with picture and available sound. Read the game and tactics together. Save small batches. Give each coach an explanation and a counterexample.
+Follow both teams and their tactics yourself. Save small batches. Give each coach an explanation and a counterexample.
 
 ## How to watch
 
-Start wide with sound before each choice. Cover the entire assignment including stoppages. Try 1–2 fps around 480 px wide. Zoom, slow down, listen or check a later angle when useful. Explain each extra look and what changed or remains unclear. Return wide for the outcome. Check the budget each batch. Leave room for the ending. No routine second sweep.
+Start wide with available sound before each choice. Include all play and stoppages. Try 1–2 fps at 480 px wide. Zoom, slow down, listen again or check another angle as needed. Explain each rewatch and what changed or remains unclear. Return wide for outcomes. Check the budget each batch. Leave room for the ending. No routine second sweep.
 
-Use absolute elapsed seconds from the start of the source file, including when the assignment begins later. Times are [start,end). Respect the supplied range. A chapter boundary is just a checkpoint. Extend an ongoing shift or attack by replacing its row with the same ID on the next chapter. Split at actual breaks and changes of role. Keep clues, open calls and the next thing to follow in summary. Inspect saved work at and just after through when resuming.
+Stay within [start,end) in seconds from the file start even for later assignments. Across chapters extend ongoing shifts or attacks by replacing the same ID. Split at real breaks and role changes. Keep clues, doubts and what to follow next in summary. On resuming check saved work at and just after through.
 
 ## What to follow
 
@@ -21,7 +21,7 @@ Use absolute elapsed seconds from the start of the source file, including when t
 
 ## Save one record
 
-Use save_record with edits as a JSON string containing a list of nine-column arrays. Each view returns a real ID. Cite one or more such IDs per row. Put observable evidence, uncertainty, alternatives and coaching prose in the final column. Never fabricate a view. A credible inference may cite a nearby view. Explain the gap. Use null when unsupported. Include confidence only when assessed, as high, medium or low. Keep provisional observations.
+Give save_record a JSON string of nine-column arrays in edits. Cite real view IDs on every row. Keep evidence, uncertainty, alternatives and coaching in the last column. Explain gaps when inferring from nearby views. Use null without support. Include confidence (high, medium or low) only when assessed. Keep provisional observations.
 
 ```
 [kind,id,start,endOrNull,sideOrNull,actorIDOrNull,fields,viewIDs,note]
@@ -49,7 +49,7 @@ A half row spans one settled phase, side attacking. Link shape, cut and receptio
 On half save one pressure_code string in BQTSRU order. Use 1 for yes, 0 for visibly no, ? for unclear and - for inapplicable. Either unit can lead. Look through the phase, then choose one exchange. Prefer the first clear attempt to use an opening, then the first shared threat, then the clearest partial exchange. Never splice different plays.
 
 * B and Q cover the whole phase. Did a beater threaten by aiming, engaging or denying a route? Did a quaffle player threaten by driving, cutting, faking, passing or shooting? Require a reaction or immediate danger. Holding a bludger or circulating safely is insufficient. If either is 0, finish with four dashes.
-* T and S concern the same exchange. Was the first threat or its effect still live when the other acted? Did both concern the same specific defender, lane or hoop? Pressure can be shared even when the defense holds. A clean reset ends the window. Two throws at the same time can involve different matchups.
+* T and S concern the same exchange. Was the first threat or its effect still live when the other acted? Did both concern the same specific defender, lane or hoop? Pressure can be shared even when the defense holds. Track both beaters separately. Follow the pass through the catch or miss. Name the covering defender each threat affects. The side of the passer alone can mislead. A clean reset ends the window. Two throws at the same time can involve different matchups.
 * R and U track the next steps. Did one unit take away a specific covering option for the other? Compare before and during. If yes, did the other try to use it before cover returned? Judge at commitment, even on a failed pass. Use - for U when R is 0, ? when R is ?. A clear use requires all six yes.
 
 For example, 111110 means they pressured together, removed cover and passed up the opening. 1111?? means shared pressure with the effect obscured. 11100- means simultaneous pressure on separate targets. Name the matchup and what changed in the note. Give b_at and q_at at commitment and open_at, use_at and cover_at when visible in recording seconds. Use pressure_code alone in place of the older b_pressure, c_pressure and coord fields.
@@ -64,7 +64,7 @@ At first setup, commitment and real resets, save shape with stage setup/commit/r
 
 Record setup before engagement and movement separately. Judge depth against hoops and field markings. A lateral slide can mislead. Keep visible counts when shape is unclear. Note the strongest clue and who or what is hidden.
 
-On every reception mark close for an active quaffle defender within a few metres, loaded_threat for a defending loaded beater with an active throwing angle, usable for usable space, took_space and response. Use yes/no/null for the first four. For response record the first action after control. Use release for an immediate pass or shot, retreating for moving back, moving for continuing a run, advancing for starting forward, standing for staying put and null when unclear. Judge took_space separately. A receiver running across the field can leave space ahead unused.
+For receptions set ball to quaffle, bludger or null. Link the pass or handoff via action when visible. Unlabelled legacy catches count as quaffle. Mark close for an active quaffle defender within a few metres, loaded_threat for a defending loaded beater with an active throwing angle, usable for usable space, took_space and response. Use yes/no/null for the first four. For response record the first action after control. Use release for an immediate pass or shot, retreating for moving back, moving for continuing a run, advancing for starting forward, standing for staying put and null when unclear. Judge took_space separately. A receiver running across the field can leave space ahead unused.
 
 A cut is a purposeful burst or change into a new lane. Count a curved run once. Include decoys, unserved cuts, cover drawn, and visible off-ball exposure using availability with state off_ball and phase. Keep unseen time unknown.
 

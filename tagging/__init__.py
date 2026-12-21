@@ -7,7 +7,7 @@ if sys.version_info < (3, 10):  # noqa: UP036 - a source ZIP bypasses installer 
     raise SystemExit("Solstice Tagging needs Python 3.10 or newer. Check python3 --version.")
 
 # The source release is independent of the saved game and calculation versions.
-__version__ = "1.0.0rc4"
+__version__ = "1.0.0rc5"
 
 LEGACY_VERSION = "astra.2"
 VERSION = "astra.3"

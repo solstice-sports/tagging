@@ -9,7 +9,7 @@ from tagging.stats import minutes as running_minutes
 from tagging.timeline import holes
 from tagging.timeline import tracked as fully_tracked
 
-from .rows import BREAK_COUNTS, flag_award, for_measurement, is_goal
+from .rows import BREAK_COUNTS, flag_award, for_measurement, is_goal, quaffle_catch
 
 RESPONSES = ("moving", "advancing", "standing", "retreating", "release")
 
@@ -128,6 +128,8 @@ def table(game):
 
             def assigned(r):
                 in_scope = eligible(r) if eligible else True
+                if kind == "reception":
+                    in_scope = both(in_scope, quaffle_catch(r, game.rows))
                 credited = True if r.side and (not person or r.actor) else None
                 return both(in_scope, credited)
 
