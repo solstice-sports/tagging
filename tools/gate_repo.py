@@ -106,6 +106,7 @@ CAPS = {
     "tagging/stats.py": 2550,
     "tagging/tagged.py": 3650,
     "tagging/timeline.py": 800,
+    "tagging/tournament.py": 1800,
     "tools/check_solstice.mjs": 1600,
     "tools/gate_repo.py": 2250,
     "tools/run_tests.sh": 400,

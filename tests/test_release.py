@@ -43,6 +43,12 @@ class FirstRun(unittest.TestCase):
         self.assertIn("3/3 (100%) + 1 unclear", demo)
         packet = file.read_bytes()
         self.assertNotIn(str(self.home).encode(), packet)
+        index = json.loads(self.cli("tournament", file, "--index"))
+        self.assertEqual(index["games"]["example"]["players"]["wing"]["number"], "7")
+        self.assertEqual(json.loads(self.cli("tournament", "--limit", "1", file))["shirts"], 2)
+        self.assertIn("Duplicate game", self.cli("tournament", file, file, success=False))
+        self.assertNotIn("Private film", str(index))
+        self.assertEqual(packet, file.read_bytes())
         calls = json.loads(self.cli("trace", file, "b"))
         self.assertEqual(
             [c["row"]["fields"]["outcome"] for c in calls["history"]], ["blocked", "saved"]

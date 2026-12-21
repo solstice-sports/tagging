@@ -5,7 +5,9 @@ from pathlib import Path
 
 from tagging import MODEL, VERSION, tagged
 from tagging.record import Game
+from tagging.sport import select
 from tagging.stats import table
+from tagging.tournament import people, shortlist
 
 
 class Records(unittest.TestCase):
@@ -56,6 +58,145 @@ class Records(unittest.TestCase):
         ]
         self.clock = ["clock", "c", 10, 45, None, None, {"state": "running"}, ["v1"], "Visible"]
         self.game.save([self.person, self.shift, self.clock])
+
+    def second_game(self, **overrides):
+        folder = self.folder / "return"
+        folder.mkdir()
+        config = dict(self.game.config, game_id="return", run_id="second")
+        game = Game(folder, {**config, **overrides})
+        self.addCleanup(game.db.close)
+        return game
+
+    def test_tournament_groups_exact_shirts_across_sides_and_roles(self):
+        other = self.second_game(teams=self.game.config["teams"][::-1])
+        other.view(self.game.views["v1"].copy())
+        other.save(
+            [
+                ["person", "q", 10, None, "B", None, {"number": "08"}, ["v1"], "New role"],
+                ["person", "k", 10, None, "B", None, {"number": "8"}, ["v1"], "Different digits"],
+                ["person", "p", 10, None, "A", None, {"number": "08"}, ["v1"], "Opposite team"],
+                ["shift", "pos", 10, 18, "B", "q", {"position": "seeker"}, ["v1"], "Flag entry"],
+            ]
+        )
+        folders = [self.folder, other.folder]
+        first = people(folders)
+        self.assertEqual(first, people(folders[::-1]))
+        groups = {(g["team"], g["number"]): g["players"] for g in first["groups"]}
+        self.assertEqual(
+            groups,
+            {
+                ("red", "08"): [("game", "p"), ("return", "q")],
+                ("blue", "08"): [("return", "p")],
+                ("red", "8"): [("return", "k")],
+            },
+        )
+        self.assertEqual(first["games"]["return"]["players"]["q"]["roles"], ["seeker"])
+        self.assertEqual(first["games"]["game"]["players"]["p"]["roles"], ["beater"])
+
+    def test_tournament_conflict_bounds_replay_and_survives_a_correction(self):
+        second = self.second_game(youtube="abcdefghijk", offset=90, omit=[[18, 31]])
+        second.view(self.game.views["v1"].copy())
+        second.save(
+            [
+                self.person,
+                ["person", "q", 11, None, "A", None, {"number": "08"}, ["v1"], "Call only"],
+                [
+                    "person",
+                    "r",
+                    14,
+                    None,
+                    "A",
+                    None,
+                    {"number": None},
+                    ["v1"],
+                    "No readable number",
+                ],
+                ["turnover", "one", 14, None, "A", "p", {}, ["v1"], "One action"],
+                ["turnover", "two", 15, None, "A", "q", {}, ["v1"], "A second action"],
+            ]
+        )
+        paths = [self.folder, second.folder]
+        before = second.revision
+        index = people(paths, 1)
+        (case,) = index["review"]
+        self.assertEqual(case["reason"], "conflict")
+        self.assertEqual(case["nearby"], ((14, "p", "one"), (15, "q", "two")))
+        self.assertEqual(case["compare"], [("game", "p")])
+        self.assertEqual(index["groups"][0]["players"], [("game", "p")])
+        self.assertEqual(len(index["separate"]), 3)
+        self.assertGreater(index["remaining"], 0)
+        profile = index["games"]["return"]["players"]["q"]
+        self.assertEqual(
+            profile["clips"], [{"id": "q", "watch": [10, 18], "youtubeWatch": [100, 108]}]
+        )
+        self.assertEqual(shortlist(index)["unfinished"], ["game", "return"])
+        with Game(second.folder) as again:
+            self.assertEqual(again.revision, before)
+            again.save(
+                [["person", "q", 11, None, "A", None, {"number": None}, ["v1"], "Not visible"]]
+            )
+        updated = people(paths)
+        self.assertEqual(updated["groups"][0]["players"], [("game", "p"), ("return", "p")])
+        self.assertEqual(updated["separate"], [("return", "q"), ("return", "r")])
+        self.assertFalse(any(c["reason"] == "conflict" for c in updated["review"]))
+        self.assertTrue(all(not c["compare"] for c in updated["review"]))
+
+    def test_tournament_orders_unknowns_and_never_merges_lookalikes(self):
+        other = self.second_game()
+        other.view(self.game.views["v1"].copy())
+        other.save(
+            [
+                ["person", "x", 10, None, "A", None, {"number": None}, ["v1"], "White sleeves"],
+                ["person", "y", 10, None, "A", None, {"number": None}, ["v1"], "White sleeves"],
+                ["turnover", "a1", 12, None, "A", "y", {}, ["v1"], "First"],
+                ["turnover", "a2", 36, None, "A", "y", {}, ["v1"], "Last"],
+            ]
+        )
+        first = people([self.folder, other.folder], 1)
+        self.assertEqual(first["separate"], [("return", "x"), ("return", "y")])
+        self.assertEqual(first["review"][0]["players"], [("return", "y")])
+        self.assertEqual(first["review"][0]["compare"], [("game", "p")])
+        self.assertEqual(
+            first["games"]["return"]["players"]["y"]["clips"][-1], {"id": "a2", "watch": [28, 46]}
+        )
+        self.assertEqual(first["remaining"], 2)
+        other.save([["person", "y", 12, None, "A", None, {"number": "08"}, ["v1"], "Clear turn"]])
+        after = people([self.folder, other.folder])
+        self.assertEqual(after["groups"][0]["players"], [("game", "p"), ("return", "y")])
+        self.assertEqual(after["separate"], [("return", "x")])
+
+    def test_tournament_rejects_duplicate_or_inconsistent_inputs(self):
+        with self.assertRaisesRegex(ValueError, "Duplicate game"):
+            people([self.folder, self.folder])
+
+        def check(**kwargs):
+            with tempfile.TemporaryDirectory() as folder:
+                config = {**self.game.config, "run_id": "distinct", "game_id": "new", **kwargs}
+                with Game(Path(folder), config):
+                    people([self.folder, Path(folder)])
+
+        with self.assertRaisesRegex(ValueError, "Duplicate game"):
+            check(run_id="run")
+        with self.assertRaisesRegex(ValueError, "stable tournament"):
+            check(teams=[{"id": "team-a", "name": "Red"}, {"id": "blue", "name": "Blue"}])
+        with self.assertRaisesRegex(ValueError, "changed names"):
+            check(teams=[{"id": "red", "name": "Scarlet"}, {"id": "blue", "name": "Blue"}])
+        with self.assertRaisesRegex(ValueError, "one sport"):
+            check(**select("soccer"))
+        other = self.second_game(youtube="abcdefghijk", offset=30)
+        with tempfile.TemporaryDirectory() as folder:
+            config = {
+                **other.config,
+                "run_id": "third",
+                "game_id": "other",
+                "range": [40, 80],
+                "offset": 0,
+            }
+            with (
+                Game(Path(folder), config),
+                self.assertRaisesRegex(ValueError, "recording section"),
+            ):
+                people([other.folder, Path(folder)])
 
     def document(self):
         return tagged.build(self.game, table(self.game))

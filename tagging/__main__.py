@@ -217,6 +217,10 @@ def parse_args(argv):
         help="Keep the invented game in a new file for offline questions.",
     )
     sub.add_parser("doctor", help="Check local tools and Codex without inference.")
+    event = sub.add_parser("tournament", help="Index shirts and shortlist replays offline.")
+    event.add_argument("games", type=Path, nargs="+", help="Game folders or private files.")
+    event.add_argument("--index", action="store_true", help="Include all groups and film windows.")
+    event.add_argument("--limit", type=positive, default=6, help="Replay cases (default 6).")
     sports = sub.add_parser(
         "sports", help="List sports or preview a named sport or JSON file offline."
     )
@@ -364,6 +368,12 @@ def main():
         return demo(a.save)
     if a.action == "doctor":
         return doctor()
+    if a.action == "tournament":
+        from .tournament import people, shortlist
+
+        index = people(a.games, a.limit)
+        print(encode(index if a.index else shortlist(index)))
+        return
     if a.action == "sports":
         if a.check is not None:
             from .examples import example_file, run_example

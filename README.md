@@ -1,19 +1,19 @@
 # Solstice Tagging
 
-Turn a game recording into a coaching report, clips and stats you can trace back to the play. One Astra analyst in Codex watches both teams. Save the game and ask a different question next week. Only observations missing from the record need another look at the film.
+One Astra analyst watches both teams in Codex. Trace stats, clips and coaching advice back to the play. Ask new questions of saved games or compare players across a tournament.
 
 **[Give a game to Codex](docs/coach-prompts.md)** · [Tag a tournament](docs/tournaments.md) · [Commands](START-HERE.md) · [Add a sport](docs/add-a-sport.md) · [How we measured accuracy](docs/before-after.md)
 
 ## Test it for yourself
 
-Use Python 3.10 or newer on macOS or Linux. [Download the source ZIP](https://github.com/solstice-sports/tagging/releases/download/v1.0.0rc5/solstice-tagging-1.0.0rc5.zip) and open the extracted folder, or clone the same release.
+Use Python 3.10 or newer on macOS or Linux. [Download the source ZIP](https://github.com/solstice-sports/tagging/releases/download/v1.0.0rc6/solstice-tagging-1.0.0rc6.zip) and open the extracted folder, or clone the same release.
 
 ```sh
-git clone --depth 1 --branch v1.0.0rc5 https://github.com/solstice-sports/tagging.git
+git clone --depth 1 --branch v1.0.0rc6 https://github.com/solstice-sports/tagging.git
 cd tagging
 ```
 
-Run this from the folder that contains `START-HERE.md`. This example needs only Python. Each save needs a new file name.
+From the kit folder, try this Python-only example with a fresh file name.
 
 ```sh
 python3 -m tagging demo --save work/hockey.solstice

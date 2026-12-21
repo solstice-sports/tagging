@@ -1,6 +1,6 @@
 [project]
 name = "solstice-tagging"
-version = "1.0.0rc5"
+version = "1.0.0rc6"
 description = "Analyze both sides of a sports recording with Astra in Codex."
 readme = "README.md"
 license = {file = "LICENSE"}
