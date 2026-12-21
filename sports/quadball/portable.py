@@ -89,7 +89,11 @@ def metric(section, name, detail):
     # Solstice recognizes formulas by the field in sourcePath, even for
     # astra.* metrics. An exact reducer can turn a clock gap or unknown
     # credit into a number and discard the evidence of uncertainty.
-    observed = detail.get("unknown") or detail["unit"] == "minutes" and detail.get("bounds")
+    observed = (
+        detail.get("unknown")
+        or detail.get("outsideLiveClock")
+        or (detail["unit"] == "minutes" and detail.get("bounds"))
+    )
     native = metric_code(section, name).startswith("site.box.") or name in (
         "controlMinutes",
         "cards",

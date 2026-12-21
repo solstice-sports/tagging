@@ -6,10 +6,10 @@ Turn a game recording into a coaching report, clips and stats you can trace back
 
 ## Test it for yourself
 
-Use Python 3.10 or newer on macOS or Linux. [Download the source ZIP](https://github.com/solstice-sports/tagging/releases/download/v1.0.0rc2/solstice-tagging-1.0.0rc2.zip) and open the extracted folder, or clone the same release.
+Use Python 3.10 or newer on macOS or Linux. [Download the source ZIP](https://github.com/solstice-sports/tagging/releases/download/v1.0.0rc3/solstice-tagging-1.0.0rc3.zip) and open the extracted folder, or clone the same release.
 
 ```sh
-git clone --depth 1 --branch v1.0.0rc2 https://github.com/solstice-sports/tagging.git
+git clone --depth 1 --branch v1.0.0rc3 https://github.com/solstice-sports/tagging.git
 cd tagging
 ```
 

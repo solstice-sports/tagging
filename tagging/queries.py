@@ -198,6 +198,7 @@ def explain(game, subject, name, extra=None, *, replays=False):
         "numerator",
         "denominator",
         "eligibilityUnknown",
+        "outsideLiveClock",
         "unknown",
         "context",
         "tentative",

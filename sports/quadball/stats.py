@@ -391,6 +391,20 @@ def table(game):
                         context=ids(groups["shift"]),
                         exhaustive=covered and not unclear,
                     )
+                    # A goal can be visible during a clock gap. Keep the recorded shift
+                    # credit and the conflicting clock evidence together.
+                    outside = [
+                        r
+                        for r in scores
+                        if not any(
+                            c.at <= r.at < c.end and c.fields["state"] == "running" for c in clocks
+                        )
+                    ]
+                    if outside:
+                        data[label]["outsideLiveClock"] = ids(outside)
+                        data[label]["context"] += ids(
+                            c for c in clocks if any(c.at <= r.at < c.end for r in outside)
+                        )
             exposures = [
                 r
                 for r in groups["availability"]

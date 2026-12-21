@@ -10,7 +10,7 @@ from unittest.mock import patch
 
 from test_round_trip import make_film, prepare, read
 
-from tagging import analyst, codex, experience, export, film, tagged
+from tagging import analyst, codex, experience, export, film, queries, tagged
 from tagging.record import Game
 from tagging.stats import table
 
@@ -469,6 +469,66 @@ class FieldCases(unittest.TestCase):
         self.assertEqual(
             "minutes", next(q["unit"] for q in cell["quality"] if q["kind"] == "value_bounds")
         )
+
+    def test_goals_in_a_shift_keep_their_credit_when_live_time_is_unconfirmed(self):
+        self.wide()
+        self.g.save(
+            [
+                row("person", "p", 0, number="02"),
+                row("shift", "s", 0, 4, actor="p", position="chaser"),
+                row("clock", "start", 0, 1, None, state="running"),
+                row("clock", "gap", 1, 1.1, None, state=None),
+                row("clock", "live", 1.1, 3, None, state="running"),
+                row("clock", "end", 3, 5, None, state="stopped"),
+                row("goal", "early", 0.5),
+                row("goal", "cut", 1),
+                row("goal", "back", 1.1, side="B"),
+                row("goal", "late", 3.1),
+                row("goal", "after", 4, side="B"),
+            ],
+            through=5,
+        )
+        stats = table(self.g)
+        cells = {
+            c["metricId"]: c
+            for c in tagged.build(self.g, stats)["cells"]
+            if c["rowId"] == "player.p"
+        }
+        # A shift can include goals that an exact live-time formula cannot reproduce.
+        plus = cells["astra.players.observed.plus"]
+        self.assertEqual(3, plus["value"])
+        proof = {c["role"]: c["evidence"]["factIds"] for c in plus["contributions"]}
+        self.assertEqual(["early", "cut", "late"], proof["counted"])
+        self.assertEqual(["s", "gap", "end"], proof["context"])
+        self.assertEqual(["cut", "late"], stats["player.p"]["plus"]["outsideLiveClock"])
+        replays = queries.explain(self.g, "player.p", "plus", replays=True)
+        roles = {r["id"]: r["roles"] for r in replays["evidence"]}
+        self.assertEqual(["counted"], roles["early"])
+        self.assertEqual(["counted", "outsideLiveClock"], roles["cut"])
+        self.assertEqual(["context"], roles["gap"])
+        self.assertEqual(1, cells["site.box.players.minus"]["value"])
+        self.assertEqual(["back"], stats["player.p"]["minus"]["counted"])
+
+    def test_opposing_goal_in_unknown_time_stays_linked_to_the_shift(self):
+        self.wide()
+        self.g.save(
+            [
+                row("person", "p", 0, number="02"),
+                row("shift", "s", 1, 4, actor="p", position="beater"),
+                row("clock", "u", 0, 5, None, state=None),
+                row("goal", "opponent", 1, side="B"),
+            ],
+            through=5,
+        )
+        stats = table(self.g)
+        cell = next(
+            c
+            for c in tagged.build(self.g, stats)["cells"]
+            if c["metricId"] == "astra.players.observed.minus"
+        )
+        self.assertEqual(1, cell["value"])
+        self.assertEqual(["opponent"], stats["player.p"]["minus"]["counted"])
+        self.assertEqual(["s", "u"], stats["player.p"]["minus"]["context"])
 
     def test_control_across_a_clock_gap_keeps_its_bounds_and_clock_evidence(self):
         self.wide()

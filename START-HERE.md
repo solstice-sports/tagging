@@ -148,6 +148,8 @@ python3 -m tagging explain work/match team.B sharedPressure
 
 The first command lists keys. The second lists plays in original film seconds. `numerator` marks hits, other `denominator` entries give comparisons and `unknown` includes uncertain cases. For counts use `counted`. Keep provisional and tentative evidence distinct.
 
+Quadball `plus` and `minus` count goals for and against during recorded shifts. `outsideLiveClock` flags goals outside confirmed live time. They still count. Minutes use confirmed live time only.
+
 `watch` suggests a first look. `start` and `end` locate the whole play. `b_at` and `q_at` mark beater and quaffle commitments. For a linked recording, `youtubeSec` and `youtubeWatch` already include its offset. Use the original film times for the local recording. Inclusion and timing can reveal outcomes even with notes hidden. The third command adds observations, what the analyst saw, view IDs and the recorded question when available.
 
 For a new film question, use the original or restored game folder with the matching recording. This [worked example](examples/defending-pressure.md) compares the defensive response in one selected exchange per positive setup. Only `revisit` in this example uses Codex. `--new-reads` protects all prior rows and adds interpretations to the local game. Leave it off for corrections.
@@ -218,7 +220,7 @@ If the IDs become available later for the **same game, ordered teams and exact f
 
 The coaching report shows the size of the original import file. The Solstice request reader tested in December 2026 accepted up to 8 MiB including request details. The browser repacks the JSON, so file size is only a guide. If a large import is refused, keep the complete local result and report the size. Do not discard evidence to make it fit.
 
-Give the person these steps. Do not upload, publish or send anything on their behalf unless they specifically request it.
+Explain these steps. Upload, publish or send only on explicit request.
 
 ## Send feedback
 
